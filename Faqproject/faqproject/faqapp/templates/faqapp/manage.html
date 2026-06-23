@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Manage FAQ</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+}
+
+.header{
+background:#4f8ad8;
+padding:20px;
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.btn-green{
+background:green;
+color:white;
+padding:10px 20px;
+text-decoration:none;
+border-radius:8px;
+margin-left:15px;
+}
+
+.btn-blue{
+background:#53026b;
+color:white;
+padding:10px 20px;
+text-decoration:none;
+border-radius:8px;
+}
+
+table{
+width:95%;
+margin:auto;
+margin-top:30px;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid #ccc;
+padding:15px;
+}
+
+th{
+background:#f2f2f2;
+}
+
+.delete{
+background:red;
+color:white;
+width:45px;
+height:45px;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:8px;
+text-decoration:none;
+font-size:20px;
+}
+
+.edit{
+background:green;
+color:white;
+width:45px;
+height:45px;
+display:flex;
+justify-content:center;
+align-items:center;
+border-radius:8px;
+text-decoration:none;
+font-size:20px;
+}
+
+.action-cell{
+width:150px;
+text-align:center;
+}
+
+.action-buttons{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:15px;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+<h2>Manage FAQs</h2>
+
+<div class="top-buttons">
+
+<a href="/" class="btn-blue">
+← Previous Page
+</a>
+
+<a href="/form/" class="btn-green">
+New Data
+</a>
+
+</div>
+
+</div>
+
+<table>
+
+<tr>
+<th>Question</th>
+<th>Answer</th>
+<th>Actions</th>
+</tr>
+
+{% for faq in faqs %}
+
+<tr>
+
+<td>{{faq.question}}</td>
+
+<td>{{faq.answer}}</td>
+
+<td class="action-cell">
+
+<div class="action-buttons">
+
+<a href="/delete/{{faq.id}}/" class="delete">
+🗑
+</a>
+
+<a href="/edit/{{faq.id}}/" class="edit">
+📝
+</a>
+
+</div>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

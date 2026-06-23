@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Frequently Asked Question's</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f5f5f5;
+}
+
+.header{
+background:#4f8ad8;
+padding:20px;
+text-align:center;
+font-size:28px;
+font-weight:bold;
+color:white;
+}
+
+.top-btn{
+position:absolute;
+right:25px;
+top:20px;
+background:green;
+color:white;
+padding:10px 18px;
+text-decoration:none;
+border-radius:8px;
+font-size:18px;
+font-weight:bold;
+}
+
+.container{
+width:55%;
+margin:auto;
+margin-top:40px;
+margin-bottom:50px;
+}
+
+.accordion-item{
+background:white;
+margin-bottom:15px;
+border-radius:8px;
+overflow:hidden;
+box-shadow:0px 2px 8px rgba(0,0,0,0.1);
+min-height:auto;
+}
+
+.accordion{
+width:100%;
+padding:18px 25px;
+font-size:22px;
+font-weight:bold;
+border:none;
+outline:none;
+cursor:pointer;
+background:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.accordion:hover{
+background:#f5f8ff;
+}
+
+.accordion.active{
+background:#dfe9f8;
+}
+
+.arrow{
+font-size:24px;
+transition:0.3s;
+}
+
+.accordion.active .arrow{
+transform:rotate(180deg);
+}
+
+.panel{
+
+max-height:0;
+
+overflow:hidden;
+
+transition:max-height 0.5s ease;
+
+background:white;
+}
+
+.panel p{
+padding:15px 25px 20px 25px;
+margin:0;
+font-size:18px;
+line-height:1.5;
+color:#333;
+} 
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+Frequently Asked Question's
+
+<a href="/manage/" class="top-btn">
+FAQ Page
+</a>
+
+</div>
+
+<div class="container">
+
+{% for faq in faqs %}
+
+<div class="accordion-item">
+
+    <button class="accordion">
+
+        {{ faq.question }}
+
+        <span class="arrow">⌄</span>
+
+    </button>
+
+    <div class="panel">
+
+        <p>{{ faq.answer }}</p>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<script>
+
+const accordions =
+document.querySelectorAll(".accordion");
+
+accordions.forEach(item => {
+
+    item.addEventListener("click", function(){
+
+        this.classList.toggle("active");
+
+        const panel =
+        this.nextElementSibling;
+
+        if(panel.style.maxHeight){
+
+            panel.style.maxHeight = null;
+
+        }else{
+
+            panel.style.maxHeight =
+            panel.scrollHeight + "px";
+
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
